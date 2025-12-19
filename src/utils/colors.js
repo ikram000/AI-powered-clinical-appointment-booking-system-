@@ -3,4 +3,4 @@ export const colors ={
     primary:"#45484A",
     scondary: '#AEB5BB',
     grey : "#D9D9D9",
-};
+}
