@@ -2,9 +2,16 @@ import { Image, StyleSheet, View, Text, TouchableOpacity, Dimensions } from 'rea
 import React from 'react';
 import { colors } from "../utils/colors";
 import { fonts } from '../utils/fonts';
+import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
 const HomeScreen = () => {
+    const navigation = useNavigation();
+
+
+    const handleLogin = () => {
+        navigation.navigate("Login")
+    }
     return (
         <View style={styles.container}>
             <Image
@@ -15,16 +22,18 @@ const HomeScreen = () => {
                 source={require('../assets/man.png')}
                 style={styles.bannerImage}
             />
-            <Text style={styles.title}> Lorem ipsum dolor.
+            <Text style={styles.title}>MediPulse
 
             </Text>
-            <Text style={styles.subtitle}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <Text style={styles.subtitle}>A smart clinical management app that leverages AI to improve appointment scheduling and patient experience.
 
 
             </Text>
             <View style={styles.buttonContainer}>
                 <TouchableOpacity style={[styles.loginButtonWrapper, { backgroundColor: colors.primary },
-                ]}>
+                ]}
+                    onPress={handleLogin}
+                >
 
                     <Text style={styles.loginButtonText}>
                         Login
@@ -71,6 +80,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: colors.primary,
         marginVertical: 10,
+
 
 
     },
